@@ -1,0 +1,21 @@
+{
+  "id": "globals-93fed681-4044-4b2a-8026-850e28993643",
+  "name": "acc3 Workspace Globals",
+  "values": [
+    {
+      "key": "workspace_id",
+      "value": "93fed681-4044-4b2a-8026-850e28993643",
+      "type": "default",
+      "enabled": true
+    },
+    {
+      "key": "api_version",
+      "value": "v1",
+      "type": "default",
+      "enabled": true
+    }
+  ],
+  "_postman_variable_scope": "globals",
+  "_postman_exported_at": "2026-01-14T22:38:20.822418Z",
+  "_postman_exported_using": "Git Integration"
+}

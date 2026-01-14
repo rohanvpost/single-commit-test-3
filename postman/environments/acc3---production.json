@@ -1,0 +1,21 @@
+{
+  "id": "env-93fed681-4044-4b2a-8026-850e28993643-2",
+  "name": "acc3 - Production",
+  "values": [
+    {
+      "key": "base_url",
+      "value": "https://api.example.com",
+      "type": "default",
+      "enabled": true
+    },
+    {
+      "key": "api_key",
+      "value": "",
+      "type": "secret",
+      "enabled": true
+    }
+  ],
+  "_postman_variable_scope": "environment",
+  "_postman_exported_at": "2026-01-14T22:38:20.822384Z",
+  "_postman_exported_using": "Git Integration"
+}

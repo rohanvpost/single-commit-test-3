@@ -1,0 +1,901 @@
+{
+  "info": {
+    "_postman_id": "fed2f036-8880-4712-93fd-71b37da8310f",
+    "name": "Accounts API",
+    "description": "The Accounts API provides comprehensive access to customer bank accounts, enabling \nretrieval of account details, balances, and account management operations.\n\n## Features\n- Retrieve account details and balances\n- List all accounts for a customer\n- Get account holder information\n- Support for checking, savings, and money market accounts\n\n## Authentication\nAll endpoints require OAuth 2.0 Bearer token authentication.\n\n\nContact Support:\n Name: Banking API Support\n Email: api-support@acmefinancial.com",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "createdAt": "2026-01-14T22:38:19.000Z",
+    "updatedAt": "2026-01-14T22:38:19.000Z",
+    "lastUpdatedBy": "49447415",
+    "uid": "49447415-fed2f036-8880-4712-93fd-71b37da8310f"
+  },
+  "item": [
+    {
+      "name": "accounts",
+      "item": [
+        {
+          "name": "{accountId}",
+          "item": [
+            {
+              "name": "balance",
+              "item": [
+                {
+                  "name": "Get account balance",
+                  "id": "49c58609-80c7-436d-9373-1525d8a5bd64",
+                  "protocolProfileBehavior": {
+                    "disableBodyPruning": true
+                  },
+                  "request": {
+                    "auth": {
+                      "type": "bearer",
+                      "bearer": [
+                        {
+                          "key": "token",
+                          "value": "{{bearerToken}}",
+                          "type": "string"
+                        }
+                      ]
+                    },
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/accounts/:accountId/balance",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "accounts",
+                        ":accountId",
+                        "balance"
+                      ],
+                      "variable": [
+                        {
+                          "id": "5fa81821-6d6b-495c-a6d9-a0ae230723e6",
+                          "key": "accountId",
+                          "value": "ZN24748834177810",
+                          "description": "(Required) Unique account identifier"
+                        }
+                      ]
+                    },
+                    "description": "Retrieve current and available balance for an account"
+                  },
+                  "response": [
+                    {
+                      "id": "9912dbbe-ae20-408f-9016-45ae1fb02403",
+                      "name": "Successful response",
+                      "originalRequest": {
+                        "method": "GET",
+                        "header": [
+                          {
+                            "key": "Accept",
+                            "value": "application/json"
+                          },
+                          {
+                            "description": "Added as a part of security scheme: bearer",
+                            "key": "Authorization",
+                            "value": "Bearer <token>"
+                          }
+                        ],
+                        "url": {
+                          "raw": "{{baseUrl}}/accounts/:accountId/balance",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "accounts",
+                            ":accountId",
+                            "balance"
+                          ],
+                          "variable": [
+                            {
+                              "key": "accountId"
+                            }
+                          ]
+                        }
+                      },
+                      "status": "OK",
+                      "code": 200,
+                      "_postman_previewlanguage": "json",
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        }
+                      ],
+                      "cookie": [],
+                      "responseTime": null,
+                      "body": "{\n  \"current\": \"<number>\",\n  \"available\": \"<number>\",\n  \"pending\": \"<number>\",\n  \"currency\": \"<string>\",\n  \"asOf\": \"<dateTime>\"\n}",
+                      "createdAt": "2026-01-14T22:38:20.000Z",
+                      "updatedAt": "2026-01-14T22:38:20.000Z",
+                      "uid": "49447415-9912dbbe-ae20-408f-9016-45ae1fb02403"
+                    },
+                    {
+                      "id": "0633860f-e555-4712-9024-6e4a651c0afb",
+                      "name": "Authentication required",
+                      "originalRequest": {
+                        "method": "GET",
+                        "header": [
+                          {
+                            "key": "Accept",
+                            "value": "application/json"
+                          },
+                          {
+                            "description": "Added as a part of security scheme: bearer",
+                            "key": "Authorization",
+                            "value": "Bearer <token>"
+                          }
+                        ],
+                        "url": {
+                          "raw": "{{baseUrl}}/accounts/:accountId/balance",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "accounts",
+                            ":accountId",
+                            "balance"
+                          ],
+                          "variable": [
+                            {
+                              "key": "accountId"
+                            }
+                          ]
+                        }
+                      },
+                      "status": "Unauthorized",
+                      "code": 401,
+                      "_postman_previewlanguage": "json",
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        }
+                      ],
+                      "cookie": [],
+                      "responseTime": null,
+                      "body": "{\n  \"code\": \"<string>\",\n  \"message\": \"<string>\",\n  \"details\": [\n    {\n      \"field\": \"<string>\",\n      \"message\": \"<string>\"\n    },\n    {\n      \"field\": \"<string>\",\n      \"message\": \"<string>\"\n    }\n  ]\n}",
+                      "createdAt": "2026-01-14T22:38:20.000Z",
+                      "updatedAt": "2026-01-14T22:38:20.000Z",
+                      "uid": "49447415-0633860f-e555-4712-9024-6e4a651c0afb"
+                    },
+                    {
+                      "id": "09c19985-95ed-46f7-aa7c-87325a4244b4",
+                      "name": "Resource not found",
+                      "originalRequest": {
+                        "method": "GET",
+                        "header": [
+                          {
+                            "key": "Accept",
+                            "value": "application/json"
+                          },
+                          {
+                            "description": "Added as a part of security scheme: bearer",
+                            "key": "Authorization",
+                            "value": "Bearer <token>"
+                          }
+                        ],
+                        "url": {
+                          "raw": "{{baseUrl}}/accounts/:accountId/balance",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "accounts",
+                            ":accountId",
+                            "balance"
+                          ],
+                          "variable": [
+                            {
+                              "key": "accountId"
+                            }
+                          ]
+                        }
+                      },
+                      "status": "Not Found",
+                      "code": 404,
+                      "_postman_previewlanguage": "json",
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        }
+                      ],
+                      "cookie": [],
+                      "responseTime": null,
+                      "body": "{\n  \"code\": \"<string>\",\n  \"message\": \"<string>\",\n  \"details\": [\n    {\n      \"field\": \"<string>\",\n      \"message\": \"<string>\"\n    },\n    {\n      \"field\": \"<string>\",\n      \"message\": \"<string>\"\n    }\n  ]\n}",
+                      "createdAt": "2026-01-14T22:38:20.000Z",
+                      "updatedAt": "2026-01-14T22:38:20.000Z",
+                      "uid": "49447415-09c19985-95ed-46f7-aa7c-87325a4244b4"
+                    }
+                  ],
+                  "createdAt": "2026-01-14T22:38:20.000Z",
+                  "updatedAt": "2026-01-14T22:38:20.000Z",
+                  "uid": "49447415-49c58609-80c7-436d-9373-1525d8a5bd64"
+                }
+              ],
+              "id": "d5edda7c-c0c8-46dd-b258-3294bdf0c6f0",
+              "createdAt": "2026-01-14T22:38:20.000Z",
+              "updatedAt": "2026-01-14T22:38:20.000Z",
+              "uid": "49447415-d5edda7c-c0c8-46dd-b258-3294bdf0c6f0"
+            },
+            {
+              "name": "holder",
+              "item": [
+                {
+                  "name": "Get account holder information",
+                  "id": "2c9b7790-0d15-4873-a160-456a7a8ba973",
+                  "protocolProfileBehavior": {
+                    "disableBodyPruning": true
+                  },
+                  "request": {
+                    "auth": {
+                      "type": "bearer",
+                      "bearer": [
+                        {
+                          "key": "token",
+                          "value": "{{bearerToken}}",
+                          "type": "string"
+                        }
+                      ]
+                    },
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/accounts/:accountId/holder",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "accounts",
+                        ":accountId",
+                        "holder"
+                      ],
+                      "variable": [
+                        {
+                          "id": "a2875db8-19ff-4439-966d-9460a551eec1",
+                          "key": "accountId",
+                          "value": "ZN24748834177810",
+                          "description": "(Required) Unique account identifier"
+                        }
+                      ]
+                    },
+                    "description": "Retrieve account holder details including contact information"
+                  },
+                  "response": [
+                    {
+                      "id": "a9b2b6d0-7073-4fe0-9e7a-3a49f89188e0",
+                      "name": "Successful response",
+                      "originalRequest": {
+                        "method": "GET",
+                        "header": [
+                          {
+                            "key": "Accept",
+                            "value": "application/json"
+                          },
+                          {
+                            "description": "Added as a part of security scheme: bearer",
+                            "key": "Authorization",
+                            "value": "Bearer <token>"
+                          }
+                        ],
+                        "url": {
+                          "raw": "{{baseUrl}}/accounts/:accountId/holder",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "accounts",
+                            ":accountId",
+                            "holder"
+                          ],
+                          "variable": [
+                            {
+                              "key": "accountId"
+                            }
+                          ]
+                        }
+                      },
+                      "status": "OK",
+                      "code": 200,
+                      "_postman_previewlanguage": "json",
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        }
+                      ],
+                      "cookie": [],
+                      "responseTime": null,
+                      "body": "{\n  \"holderId\": \"<string>\",\n  \"name\": {\n    \"first\": \"<string>\",\n    \"middle\": \"<string>\",\n    \"last\": \"<string>\"\n  },\n  \"email\": \"<email>\",\n  \"phone\": \"<string>\",\n  \"address\": {\n    \"line1\": \"<string>\",\n    \"line2\": \"<string>\",\n    \"city\": \"<string>\",\n    \"state\": \"<string>\",\n    \"postalCode\": \"<string>\",\n    \"country\": \"<string>\"\n  }\n}",
+                      "createdAt": "2026-01-14T22:38:20.000Z",
+                      "updatedAt": "2026-01-14T22:38:20.000Z",
+                      "uid": "49447415-a9b2b6d0-7073-4fe0-9e7a-3a49f89188e0"
+                    },
+                    {
+                      "id": "85d262d3-d196-45ba-96b9-e57afdba1068",
+                      "name": "Authentication required",
+                      "originalRequest": {
+                        "method": "GET",
+                        "header": [
+                          {
+                            "key": "Accept",
+                            "value": "application/json"
+                          },
+                          {
+                            "description": "Added as a part of security scheme: bearer",
+                            "key": "Authorization",
+                            "value": "Bearer <token>"
+                          }
+                        ],
+                        "url": {
+                          "raw": "{{baseUrl}}/accounts/:accountId/holder",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "accounts",
+                            ":accountId",
+                            "holder"
+                          ],
+                          "variable": [
+                            {
+                              "key": "accountId"
+                            }
+                          ]
+                        }
+                      },
+                      "status": "Unauthorized",
+                      "code": 401,
+                      "_postman_previewlanguage": "json",
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        }
+                      ],
+                      "cookie": [],
+                      "responseTime": null,
+                      "body": "{\n  \"code\": \"<string>\",\n  \"message\": \"<string>\",\n  \"details\": [\n    {\n      \"field\": \"<string>\",\n      \"message\": \"<string>\"\n    },\n    {\n      \"field\": \"<string>\",\n      \"message\": \"<string>\"\n    }\n  ]\n}",
+                      "createdAt": "2026-01-14T22:38:20.000Z",
+                      "updatedAt": "2026-01-14T22:38:20.000Z",
+                      "uid": "49447415-85d262d3-d196-45ba-96b9-e57afdba1068"
+                    },
+                    {
+                      "id": "7dae62f2-ecbc-4b95-9239-cd7585765db4",
+                      "name": "Resource not found",
+                      "originalRequest": {
+                        "method": "GET",
+                        "header": [
+                          {
+                            "key": "Accept",
+                            "value": "application/json"
+                          },
+                          {
+                            "description": "Added as a part of security scheme: bearer",
+                            "key": "Authorization",
+                            "value": "Bearer <token>"
+                          }
+                        ],
+                        "url": {
+                          "raw": "{{baseUrl}}/accounts/:accountId/holder",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "accounts",
+                            ":accountId",
+                            "holder"
+                          ],
+                          "variable": [
+                            {
+                              "key": "accountId"
+                            }
+                          ]
+                        }
+                      },
+                      "status": "Not Found",
+                      "code": 404,
+                      "_postman_previewlanguage": "json",
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        }
+                      ],
+                      "cookie": [],
+                      "responseTime": null,
+                      "body": "{\n  \"code\": \"<string>\",\n  \"message\": \"<string>\",\n  \"details\": [\n    {\n      \"field\": \"<string>\",\n      \"message\": \"<string>\"\n    },\n    {\n      \"field\": \"<string>\",\n      \"message\": \"<string>\"\n    }\n  ]\n}",
+                      "createdAt": "2026-01-14T22:38:20.000Z",
+                      "updatedAt": "2026-01-14T22:38:20.000Z",
+                      "uid": "49447415-7dae62f2-ecbc-4b95-9239-cd7585765db4"
+                    }
+                  ],
+                  "createdAt": "2026-01-14T22:38:20.000Z",
+                  "updatedAt": "2026-01-14T22:38:20.000Z",
+                  "uid": "49447415-2c9b7790-0d15-4873-a160-456a7a8ba973"
+                }
+              ],
+              "id": "de6af921-9b08-4a9a-8594-8b53ae8aacdd",
+              "createdAt": "2026-01-14T22:38:20.000Z",
+              "updatedAt": "2026-01-14T22:38:20.000Z",
+              "uid": "49447415-de6af921-9b08-4a9a-8594-8b53ae8aacdd"
+            },
+            {
+              "name": "Get account details",
+              "id": "f08822b9-498e-4b93-bfe0-1d97eb815248",
+              "protocolProfileBehavior": {
+                "disableBodyPruning": true
+              },
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{bearerToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/accounts/:accountId",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "accounts",
+                    ":accountId"
+                  ],
+                  "variable": [
+                    {
+                      "id": "1fbf7766-2685-4e21-9204-871ff40bce80",
+                      "key": "accountId",
+                      "value": "ZN24748834177810",
+                      "description": "(Required) Unique account identifier"
+                    }
+                  ]
+                },
+                "description": "Retrieve detailed information for a specific account"
+              },
+              "response": [
+                {
+                  "id": "c98d3490-d682-48d3-b970-7edcff7bf2f3",
+                  "name": "Successful response",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "description": "Added as a part of security scheme: bearer",
+                        "key": "Authorization",
+                        "value": "Bearer <token>"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/accounts/:accountId",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "accounts",
+                        ":accountId"
+                      ],
+                      "variable": [
+                        {
+                          "key": "accountId"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "responseTime": null,
+                  "body": "{\n  \"accountId\": \"<string>\",\n  \"accountNumber\": \"<string>\",\n  \"routingNumber\": \"<string>\",\n  \"accountType\": \"savings\",\n  \"nickname\": \"<string>\",\n  \"currency\": \"<string>\",\n  \"status\": \"dormant\",\n  \"openedDate\": \"<date>\",\n  \"interestRate\": \"<float>\",\n  \"balance\": {\n    \"current\": \"<number>\",\n    \"available\": \"<number>\",\n    \"pending\": \"<number>\",\n    \"currency\": \"<string>\",\n    \"asOf\": \"<dateTime>\"\n  }\n}",
+                  "createdAt": "2026-01-14T22:38:20.000Z",
+                  "updatedAt": "2026-01-14T22:38:20.000Z",
+                  "uid": "49447415-c98d3490-d682-48d3-b970-7edcff7bf2f3"
+                },
+                {
+                  "id": "addff1b2-845c-4f12-92de-0be78b3075cc",
+                  "name": "Authentication required",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "description": "Added as a part of security scheme: bearer",
+                        "key": "Authorization",
+                        "value": "Bearer <token>"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/accounts/:accountId",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "accounts",
+                        ":accountId"
+                      ],
+                      "variable": [
+                        {
+                          "key": "accountId"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "Unauthorized",
+                  "code": 401,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "responseTime": null,
+                  "body": "{\n  \"code\": \"<string>\",\n  \"message\": \"<string>\",\n  \"details\": [\n    {\n      \"field\": \"<string>\",\n      \"message\": \"<string>\"\n    },\n    {\n      \"field\": \"<string>\",\n      \"message\": \"<string>\"\n    }\n  ]\n}",
+                  "createdAt": "2026-01-14T22:38:20.000Z",
+                  "updatedAt": "2026-01-14T22:38:20.000Z",
+                  "uid": "49447415-addff1b2-845c-4f12-92de-0be78b3075cc"
+                },
+                {
+                  "id": "b720ab0f-a249-4c09-866f-317590e2d3af",
+                  "name": "Resource not found",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "description": "Added as a part of security scheme: bearer",
+                        "key": "Authorization",
+                        "value": "Bearer <token>"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/accounts/:accountId",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "accounts",
+                        ":accountId"
+                      ],
+                      "variable": [
+                        {
+                          "key": "accountId"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "Not Found",
+                  "code": 404,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "responseTime": null,
+                  "body": "{\n  \"code\": \"<string>\",\n  \"message\": \"<string>\",\n  \"details\": [\n    {\n      \"field\": \"<string>\",\n      \"message\": \"<string>\"\n    },\n    {\n      \"field\": \"<string>\",\n      \"message\": \"<string>\"\n    }\n  ]\n}",
+                  "createdAt": "2026-01-14T22:38:20.000Z",
+                  "updatedAt": "2026-01-14T22:38:20.000Z",
+                  "uid": "49447415-b720ab0f-a249-4c09-866f-317590e2d3af"
+                }
+              ],
+              "createdAt": "2026-01-14T22:38:20.000Z",
+              "updatedAt": "2026-01-14T22:38:20.000Z",
+              "uid": "49447415-f08822b9-498e-4b93-bfe0-1d97eb815248"
+            }
+          ],
+          "id": "b15b554f-c759-45ba-b697-8092bd5b11d1",
+          "createdAt": "2026-01-14T22:38:20.000Z",
+          "updatedAt": "2026-01-14T22:38:20.000Z",
+          "uid": "49447415-b15b554f-c759-45ba-b697-8092bd5b11d1"
+        },
+        {
+          "name": "List all accounts",
+          "id": "5c39c4db-6528-45c3-8554-b921a2f8a924",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{bearerToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/accounts?accountType=savings&status=dormant&limit=20&offset=0",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "accounts"
+              ],
+              "query": [
+                {
+                  "description": "Filter by account type",
+                  "key": "accountType",
+                  "value": "savings"
+                },
+                {
+                  "description": "Filter by account status",
+                  "key": "status",
+                  "value": "dormant"
+                },
+                {
+                  "description": "Maximum number of accounts to return",
+                  "key": "limit",
+                  "value": "20"
+                },
+                {
+                  "description": "Number of accounts to skip",
+                  "key": "offset",
+                  "value": "0"
+                }
+              ]
+            },
+            "description": "Retrieve a list of all accounts for the authenticated customer"
+          },
+          "response": [
+            {
+              "id": "3475ff46-5709-4f57-8853-cf9d1ce73018",
+              "name": "Successful response",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "description": "Added as a part of security scheme: bearer",
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/accounts?accountType=savings&status=dormant&limit=20&offset=0",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "accounts"
+                  ],
+                  "query": [
+                    {
+                      "description": "Filter by account type",
+                      "key": "accountType",
+                      "value": "savings"
+                    },
+                    {
+                      "description": "Filter by account status",
+                      "key": "status",
+                      "value": "dormant"
+                    },
+                    {
+                      "description": "Maximum number of accounts to return",
+                      "key": "limit",
+                      "value": "20"
+                    },
+                    {
+                      "description": "Number of accounts to skip",
+                      "key": "offset",
+                      "value": "0"
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "responseTime": null,
+              "body": "{\n  \"data\": [\n    {\n      \"accountId\": \"<string>\",\n      \"accountType\": \"checking\",\n      \"nickname\": \"<string>\",\n      \"currency\": \"<string>\",\n      \"status\": \"active\"\n    },\n    {\n      \"accountId\": \"<string>\",\n      \"accountType\": \"money_market\",\n      \"nickname\": \"<string>\",\n      \"currency\": \"<string>\",\n      \"status\": \"active\"\n    }\n  ],\n  \"pagination\": {\n    \"total\": \"<integer>\",\n    \"limit\": \"<integer>\",\n    \"offset\": \"<integer>\",\n    \"hasMore\": \"<boolean>\"\n  }\n}",
+              "createdAt": "2026-01-14T22:38:20.000Z",
+              "updatedAt": "2026-01-14T22:38:20.000Z",
+              "uid": "49447415-3475ff46-5709-4f57-8853-cf9d1ce73018"
+            },
+            {
+              "id": "2e75d099-fbe7-4d39-b988-737a5592d247",
+              "name": "Authentication required",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "description": "Added as a part of security scheme: bearer",
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/accounts?accountType=savings&status=dormant&limit=20&offset=0",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "accounts"
+                  ],
+                  "query": [
+                    {
+                      "description": "Filter by account type",
+                      "key": "accountType",
+                      "value": "savings"
+                    },
+                    {
+                      "description": "Filter by account status",
+                      "key": "status",
+                      "value": "dormant"
+                    },
+                    {
+                      "description": "Maximum number of accounts to return",
+                      "key": "limit",
+                      "value": "20"
+                    },
+                    {
+                      "description": "Number of accounts to skip",
+                      "key": "offset",
+                      "value": "0"
+                    }
+                  ]
+                }
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "responseTime": null,
+              "body": "{\n  \"code\": \"<string>\",\n  \"message\": \"<string>\",\n  \"details\": [\n    {\n      \"field\": \"<string>\",\n      \"message\": \"<string>\"\n    },\n    {\n      \"field\": \"<string>\",\n      \"message\": \"<string>\"\n    }\n  ]\n}",
+              "createdAt": "2026-01-14T22:38:20.000Z",
+              "updatedAt": "2026-01-14T22:38:20.000Z",
+              "uid": "49447415-2e75d099-fbe7-4d39-b988-737a5592d247"
+            },
+            {
+              "id": "2f7cc8f2-5924-4dfc-89f8-5e86a401b948",
+              "name": "Insufficient permissions",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "description": "Added as a part of security scheme: bearer",
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/accounts?accountType=savings&status=dormant&limit=20&offset=0",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "accounts"
+                  ],
+                  "query": [
+                    {
+                      "description": "Filter by account type",
+                      "key": "accountType",
+                      "value": "savings"
+                    },
+                    {
+                      "description": "Filter by account status",
+                      "key": "status",
+                      "value": "dormant"
+                    },
+                    {
+                      "description": "Maximum number of accounts to return",
+                      "key": "limit",
+                      "value": "20"
+                    },
+                    {
+                      "description": "Number of accounts to skip",
+                      "key": "offset",
+                      "value": "0"
+                    }
+                  ]
+                }
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "responseTime": null,
+              "body": "{\n  \"code\": \"<string>\",\n  \"message\": \"<string>\",\n  \"details\": [\n    {\n      \"field\": \"<string>\",\n      \"message\": \"<string>\"\n    },\n    {\n      \"field\": \"<string>\",\n      \"message\": \"<string>\"\n    }\n  ]\n}",
+              "createdAt": "2026-01-14T22:38:20.000Z",
+              "updatedAt": "2026-01-14T22:38:20.000Z",
+              "uid": "49447415-2f7cc8f2-5924-4dfc-89f8-5e86a401b948"
+            }
+          ],
+          "createdAt": "2026-01-14T22:38:20.000Z",
+          "updatedAt": "2026-01-14T22:38:20.000Z",
+          "uid": "49447415-5c39c4db-6528-45c3-8554-b921a2f8a924"
+        }
+      ],
+      "id": "667aba65-902a-41fa-be57-0d63df3acd81",
+      "createdAt": "2026-01-14T22:38:20.000Z",
+      "updatedAt": "2026-01-14T22:38:20.000Z",
+      "uid": "49447415-667aba65-902a-41fa-be57-0d63df3acd81"
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://api.acmefinancial.com"
+    }
+  ]
+}
